@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ViSuKa Audio | Feedback</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/inline.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="support-nav">
+        <div class="logo">
+          <svg
+            class="logo-icon"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#00FF00"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 16v-4a9 9 0 0 1 18 0v4" />
+            <rect x="2" y="12" width="4" height="8" rx="2" />
+            <rect x="18" y="12" width="4" height="8" rx="2" />
+          </svg>
+          ViSuKa
+        </div>
+
+        <div class="nav-links">
+          <a href="index.html#products">Products</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="support.html">Support</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 class="section-title">Customer Support</h1>
+      <div class="support-grid">
+        <div class="support-form">
+          <h2>Contact Us</h2>
+          <form id="feedback-form">
+            <fieldset>
+              <legend>Personal Information</legend>
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Feedback Details</legend>
+              <div class="form-group">
+                <legend>Rate Our Service</legend>
+                <div class="radio-group">
+                  <input
+                    type="radio"
+                    id="excellent"
+                    name="rating"
+                    value="excellent"
+                    required
+                  /><label for="excellent">Excellent</label>
+                  <input
+                    type="radio"
+                    id="good"
+                    name="rating"
+                    value="good"
+                  /><label for="good">Good</label>
+                  <input
+                    type="radio"
+                    id="average"
+                    name="rating"
+                    value="average"
+                  /><label for="average">Average</label>
+                  <input
+                    type="radio"
+                    id="poor"
+                    name="rating"
+                    value="poor"
+                  /><label for="poor">Poor</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="feedback-type">Feedback Type</label>
+                <select id="feedback-type" name="feedback-type" required>
+                  <option value="">--Please choose an option--</option>
+                  <option value="suggestion">Suggestion</option>
+                  <option value="complaint">Complaint</option>
+                  <option value="appreciation">Appreciation</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="comments">Comments</label>
+                <textarea
+                  id="comments"
+                  name="comments"
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+            </fieldset>
+
+            <div class="form-buttons">
+              <button type="submit" class="btn">Submit</button>
+              <button type="reset" class="btn btn-outline">Reset</button>
+            </div>
+            <div class="form-message"></div>
+          </form>
+        </div>
+        <div class="support-info">
+          <h2>Support Details</h2>
+          <p><strong>Email:</strong> support@visuka.com</p>
+          <p><strong>Hours:</strong> Mon-Fri, 9am-5pm EST</p>
+          <div class="faq">
+            <h3>FAQs</h3>
+            <div class="faq-item">
+              <h4>How do I track my order?</h4>
+              <p>You can track your order using the link sent to your email.</p>
+            </div>
+            <div class="faq-item">
+              <h4>What is your return policy?</h4>
+              <p>We offer a 30-day money-back guarantee.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="social-links">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+          >Facebook</a
+        >
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Instagram</a
+        >
+        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+          >Twitter</a
+        >
+      </div>
+      <p>&copy; 2025 ViSuKa Audio. All rights reserved.</p>
+    </footer>
+
+    <script>
+      const form = document.getElementById("feedback-form");
+      const formMessage = document.querySelector(".form-message");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        formMessage.textContent = "Submitting your feedback...";
+        formMessage.classList.remove("success", "error");
+
+        setTimeout(() => {
+          formMessage.textContent =
+            "Thank you for your feedback! Redirecting to homepage...";
+          formMessage.classList.add("success");
+          form.reset();
+
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 2000);
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>
